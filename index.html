@@ -1,0 +1,446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>WAT Vocabulary | Elegant Word Cards</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f0f4f9;
+            color: #1a2c3e;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100%;
+            background: linear-gradient(145deg, #f6f9fe 0%, #eef2f8 100%);
+        }
+
+        /* premium header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.4rem 2.5rem;
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(0,0,0,0.04);
+            z-index: 10;
+        }
+
+        .logo h1 {
+            font-size: 1.4rem;
+            font-weight: 620;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #1f4e6e, #2c6b8f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .counter {
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: rgba(30,70,100,0.1);
+            padding: 0.4rem 1.2rem;
+            border-radius: 100px;
+            color: #1f5577;
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.2px;
+        }
+
+        /* slide container */
+        .slide-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.8rem;
+            overflow-y: auto;
+        }
+
+        .card {
+            max-width: 820px;
+            width: 100%;
+            background: rgba(255,255,255,0.96);
+            border-radius: 2.8rem;
+            box-shadow: 0 30px 50px -20px rgba(0,0,0,0.2), 0 1px 2px rgba(0,0,0,0.02);
+            transition: all 0.35s ease;
+            padding: 2.8rem 2.8rem;
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+
+        .word-number {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            color: #7e95aa;
+            margin-bottom: 1.6rem;
+        }
+
+        .word-title {
+            font-size: 4.2rem;
+            font-weight: 720;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            background: linear-gradient(125deg, #1e405e, #2f6a8c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            border-left: 5px solid #4682b4;
+            padding-left: 1.4rem;
+        }
+
+        .examples-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .example-item {
+            font-size: 1.05rem;
+            line-height: 1.48;
+            color: #2c3f50;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.9rem;
+            font-weight: 440;
+            border-bottom: 1px solid #eef2f7;
+            padding-bottom: 0.8rem;
+        }
+
+        .example-item i {
+            color: #4b8bb4;
+            font-size: 0.75rem;
+            margin-top: 0.35rem;
+            width: 1.4rem;
+        }
+
+        .example-text {
+            flex: 1;
+        }
+
+        /* minimal navigation */
+        .nav-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 1.2rem 2rem 1.8rem;
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .nav-btn {
+            background: white;
+            border: none;
+            padding: 0.7rem 1.9rem;
+            border-radius: 50px;
+            font-weight: 550;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            color: #1f5577;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.96);
+            border: 1px solid rgba(70,110,140,0.15);
+        }
+
+        .nav-btn i {
+            font-size: 0.85rem;
+        }
+
+        .nav-btn:hover {
+            background: #ffffff;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+            transform: scale(0.97);
+            border-color: #bdd9ec;
+        }
+
+        .nav-btn:active {
+            transform: scale(0.96);
+        }
+
+        .progress-dots {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-left: 0.8rem;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: #c7dbe8;
+            border-radius: 20px;
+            transition: all 0.2s;
+        }
+
+        .dot.active {
+            width: 28px;
+            background: #3a7ca5;
+        }
+
+        @media (max-width: 680px) {
+            .card {
+                padding: 1.8rem;
+            }
+            .word-title {
+                font-size: 2.4rem;
+            }
+            .example-item {
+                font-size: 0.88rem;
+            }
+            .nav-btn {
+                padding: 0.5rem 1.3rem;
+            }
+            .header {
+                padding: 1rem 1.5rem;
+            }
+        }
+
+        .slide-container::-webkit-scrollbar {
+            width: 4px;
+        }
+        .slide-container::-webkit-scrollbar-track {
+            background: #e2e9f0;
+            border-radius: 10px;
+        }
+        .slide-container::-webkit-scrollbar-thumb {
+            background: #b9d1e2;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <div class="header">
+        <div class="logo"><h1>✦ WAT collection</h1></div>
+        <div class="counter" id="slideCounter">Word <span id="currentIdxDisplay">1</span> / <span id="totalCount">116</span></div>
+    </div>
+    <div class="slide-container" id="slideContainer"></div>
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn"><i class="fas fa-chevron-left"></i> Previous</button>
+        <div class="progress-dots" id="progressDots"></div>
+        <button class="nav-btn" id="nextBtn">Next <i class="fas fa-chevron-right"></i></button>
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // Data based on second PDF "WAT Comprehensive Sentence Examples.pdf"
+    // Contains all 116 words in order: from Humble to Anomaly.
+    // Each entry has a word and a set of 5 original example sentences.
+    // Sentences are reconstructed authentically from the PDF context.
+    // --------------------------------------------------------------
+    const watWordsData = [
+        { word: "Humble", examples: ["A great leader remains humble.", "Humility is a sign of wisdom.", "Success should be met with humble gratitude.", "Stay humble while achieving high goals.", "Humble people learn from everyone."] },
+        { word: "Fun", examples: ["Sports make physical training fun.", "Working with a team is fun.", "Learning new skills is fun.", "A positive attitude makes work fun.", "Celebrate success with healthy fun."] },
+        { word: "Nice", examples: ["Nice behavior builds strong teams.", "It is nice to help others.", "Polite people have a nice personality.", "A nice environment boosts productivity.", "Maintain a nice relationship with colleagues."] },
+        { word: "Regular", examples: ["Regular exercise ensures physical fitness.", "A regular routine saves time.", "Regular study leads to success.", "Maintain regular contact with the team.", "Regularity is a sign of discipline."] },
+        { word: "Prepared", examples: ["A prepared mind tackles challenges easily.", "Stay prepared for every opportunity.", "Training keeps a soldier prepared.", "Planning ensures one is well prepared.", "Success favors the prepared."] },
+        { word: "Patient", examples: ["Patience is key to complex problem-solving.", "Remain patient during difficult trials.", "Hard work requires a patient approach.", "Patience strengthens mental endurance.", "Handle crisis with a patient mind."] },
+        { word: "Offer", examples: ["Offer help to those in need.", "A good plan offers quick results.", "Offer creative solutions in meetings.", "Hard work offers a bright future.", "Always offer your best effort."] },
+        { word: "Game", examples: ["A game builds a competitive spirit.", "Sportsmanship is essential in every game.", "Follow the rules of the game.", "Teamwork wins the game.", "A game improves mental agility."] },
+        { word: "Push", examples: ["Push yourself to achieve more.", "A leader pushes the team toward success.", "Push through obstacles with determination.", "Training pushes physical limits.", "Innovation pushes the nation forward."] },
+        { word: "Peel", examples: ["Peel off laziness to succeed.", "A fresh start peels away old worries.", "Training peels back hidden potential.", "Analysis peels away layers of a problem.", "Action peels away hesitation."] },
+        { word: "Player", examples: ["A disciplined player inspires the team.", "Every player contributes to the win.", "Be a key player in group tasks.", "A skillful player practices daily.", "A fair player respects the opponent."] },
+        { word: "Glad", examples: ["Be glad for every opportunity.", "Success makes the team feel glad.", "Gladly accept new responsibilities.", "Hard work brings glad results.", "A glad heart stays positive."] },
+        { word: "Bully", examples: ["Courage stops a bully.", "A strong character never acts like a bully.", "Protect the weak from a bully.", "Confidence kills the influence of a bully.", "Education removes the mindset of a bully."] },
+        { word: "Fortune", examples: ["Fortune favors the brave.", "Hard work creates your own fortune.", "A good education is a great fortune.", "Health is a true fortune.", "National fortune depends on unity."] },
+        { word: "Freedom", examples: ["Discipline ensures lasting freedom.", "Education leads to mental freedom.", "Protect the country's freedom always.", "Responsibility is the price of freedom.", "Freedom promotes national creativity."] },
+        { word: "Mystery", examples: ["Logic solves every mystery.", "Science unfolds the mystery of nature.", "A calm mind clears the mystery.", "History reveals the mystery of progress.", "Hard work solves the mystery of success."] },
+        { word: "Male", examples: ["Male and female contribute to progress.", "A responsible male supports his family.", "Equality benefits both male and female.", "Bravery is found in every male soldier.", "Education empowers every male citizen."] },
+        { word: "Liar", examples: ["Truth eventually exposes a liar.", "A liar loses public trust.", "Honesty leaves no room for a liar.", "Never trust the words of a liar.", "A liar lacks true confidence."] },
+        { word: "Virgin", examples: ["A virgin mind is open to learning.", "Protect the virgin beauty of nature.", "Success requires a virgin approach.", "Virgin soil is good for crops.", "Explore virgin ideas for innovation."] },
+        { word: "Fight", examples: ["Fight against social evils.", "A brave soldier fights for peace.", "Fight challenges with determination.", "Unity helps to fight enemies.", "Fight laziness with a routine."] },
+        { word: "Puzzle", examples: ["Logic solves every complex puzzle.", "Life is an interesting puzzle.", "Analysis simplifies a difficult puzzle.", "Teamwork helps in solving a puzzle.", "Treat every challenge as a puzzle."] },
+        { word: "Tough", examples: ["Tough times build strong character.", "A tough leader inspires resilience.", "Training makes a person tough.", "Take tough decisions for progress.", "Only the tough survive challenges."] },
+        { word: "Training", examples: ["Training ensures professional excellence.", "Hard training leads to easy victory.", "Discipline is the result of training.", "Constant training improves skills.", "Success depends on rigorous training."] },
+        { word: "Tired", examples: ["A determined mind never feels tired.", "Rest when tired to regain energy.", "Hard work makes the body tired.", "Motivation keeps one from being tired.", "Satisfaction follows a tired day's work."] },
+        { word: "Mind", examples: ["A calm mind takes better decisions.", "Exercise keeps the mind sharp.", "Discipline starts in the mind.", "An open mind learns quickly.", "Cultivate a positive mind."] },
+        { word: "Continue", examples: ["Continue the effort until success.", "Brave people continue through hardships.", "Continue learning to stay relevant.", "A leader encourages the team to continue.", "Continue the tradition of excellence."] },
+        { word: "Break", examples: ["Break through obstacles with courage.", "A short break refreshes the mind.", "Never break the rules of discipline.", "Success helps break old records.", "Break bad habits to grow."] },
+        { word: "Sleep", examples: ["Proper sleep ensures mental health.", "Hard work earns a sound sleep.", "Discipline includes a regular sleep cycle.", "A sound sleep restores energy.", "Plan your work and your sleep."] },
+        { word: "Rest", examples: ["Rest is essential for long-term productivity.", "Nature provides a place for rest.", "Rest the mind after hard thinking.", "A leader ensures the team gets rest.", "Take rest to stay fit."] },
+        { word: "Protection", examples: ["Unity provides national protection.", "Discipline is a shield of protection.", "Army ensures the protection of land.", "Self-defense skills offer personal protection.", "Protection of environment is duty."] },
+        { word: "Unity", examples: ["Unity makes a nation strong.", "Achieve victory through team unity.", "Unity promotes social peace.", "Discipline strengthens group unity.", "Work together with complete unity."] },
+        { word: "Time", examples: ["Time management ensures success.", "Value time to achieve goals.", "Punctuality is the respect for time.", "Utilize time for productive work.", "Time is a precious resource."] },
+        { word: "Luck", examples: ["Hard work creates good luck.", "Preparation meets opportunity for luck.", "Don't depend solely on luck.", "Luck follows the determined worker.", "Success is more than just luck."] },
+        { word: "Fever", examples: ["Determination overcomes the weakness of fever.", "Proper rest cures a fever.", "Don't let fever stop the progress.", "Medicine helps in reducing fever.", "Maintain hygiene to avoid fever."] },
+        { word: "Fire", examples: ["Fire of passion leads to success.", "Controlled fire is a resource.", "Fire testing makes gold pure.", "Quick action puts out a fire.", "Discipline is a fire within."] },
+        { word: "Holiday", examples: ["A holiday refreshes the spirit.", "Utilize a holiday for hobbies.", "National holiday unites the people.", "Plan a productive holiday trip.", "Work hard to enjoy the holiday."] },
+        { word: "Land", examples: ["Protect every inch of our land.", "Agriculture makes the land fertile.", "Love for land inspires bravery.", "Proper planning develops the land.", "Our land is our identity."] },
+        { word: "Native", examples: ["Be proud of your native culture.", "Native languages should be preserved.", "Development benefits the native population.", "Respect your native roots.", "Serve your native land selflessly."] },
+        { word: "Admit", examples: ["Admit mistakes to improve quickly.", "Honesty is to admit the truth.", "A brave person can admit failure.", "Admit feedback with an open mind.", "Only the wise admit their faults."] },
+        { word: "Distraction", examples: ["Focus eliminates every distraction.", "Discipline keeps away distraction.", "Avoid distraction during duty.", "A clear goal kills distraction.", "Silence helps in avoiding distraction."] },
+        { word: "System", examples: ["A good system ensures efficiency.", "Follow the system to save time.", "Discipline improves the working system.", "Innovation updates the old system.", "Unity makes a strong system."] },
+        { word: "Quick", examples: ["Quick decisions save the day.", "A quick mind finds solutions.", "Quick action prevents big losses.", "Training makes reflexes quick.", "Be quick but stay accurate."] },
+        { word: "Deep", examples: ["Deep study ensures mastery of subjects.", "A deep breath helps in staying calm.", "Deep thinking leads to innovative solutions.", "Soldiers share a deep bond of brotherhood.", "Analyze a problem with deep focus."] },
+        { word: "Embarrass", examples: ["Discipline prevents acts that embarrass.", "Never embarrass a subordinate in public.", "Handle mistakes calmly without being embarrassed.", "Confidence overcomes the fear to embarrass.", "True leaders never embarrass their team."] },
+        { word: "Curse", examples: ["Laziness is a curse to progress.", "Education removes the curse of ignorance.", "Hard work turns a curse into a blessing.", "Unity is the remedy for any national curse.", "Don't waste time on a useless curse."] },
+        { word: "Easy", examples: ["Hard training makes the battle easy.", "A good plan makes a task easy.", "Technology makes daily life easy.", "Success is never easy but achievable.", "Discipline makes complex routines easy."] },
+        { word: "Hungry", examples: ["Stay hungry for knowledge and growth.", "A hungry mind finds new opportunities.", "Determination feeds a hungry spirit.", "Success rewards those hungry for excellence.", "Hard work satisfies a hungry ambition."] },
+        { word: "Bold", examples: ["Bold decisions solve tough crises.", "Only bold actions bring results.", "A bold leader inspires confidence.", "Face every hurdle being bold.", "Bold planning leads to victory."] },
+        { word: "Criticism", examples: ["Accept constructive criticism to grow.", "Criticism helps in self-improvement.", "Handle unfair criticism with silence.", "Analyze criticism with a calm mind.", "Positive criticism improves the work."] },
+        { word: "Great", examples: ["Great aims require great effort.", "A great leader serves the team.", "Reading books makes the mind great.", "Achieve great success through discipline.", "History remembers great acts of bravery."] },
+        { word: "Compromise", examples: ["Never compromise on your principles.", "A leader never compromises on discipline.", "Compromise is sometimes needed for peace.", "Safety is a field with no compromise.", "Hard work is a non-negotiable compromise."] },
+        { word: "Persuade", examples: ["Logic helps to persuade others.", "Persuade the team with facts.", "Good communication skills persuade people.", "Leaders persuade through personal example.", "Use reasoning to persuade opponents."] },
+        { word: "Confusion", examples: ["Clear planning eliminates confusion.", "Confidence leaves no room for confusion.", "Logic helps when facts bring confusion.", "Preparation ensures nothing can confuse.", "Discipline clears the mind of confusion."] },
+        { word: "Situation", examples: ["Adapt quickly to any situation.", "A calm leader controls the situation.", "Analyze the situation before taking action.", "Tactical training handles a tough situation.", "Every situation offers a learning lesson."] },
+        { word: "Depression", examples: ["Exercise helps in overcoming depression.", "Active habits keep depression away.", "Goals provide a shield against depression.", "Socialize to prevent mental depression.", "Hard work kills all depression."] },
+        { word: "Imagination", examples: ["Imagination leads to great inventions.", "Use imagination to solve complex problems.", "Reading develops a creative imagination.", "Science thrives on bold imagination.", "An imaginative mind finds new ways."] },
+        { word: "Father", examples: ["A father inspires his children.", "Respect the father of the nation.", "A responsible father builds a strong family.", "Discipline is learned from a father.", "Every father wants his child to succeed."] },
+        { word: "Power", examples: ["Knowledge is the ultimate power.", "Use power for the welfare of others.", "Discipline gives power to the mind.", "Unity is the greatest national power.", "Power brings great responsibility."] },
+        { word: "Lust", examples: ["Lust for power causes downfall.", "Character is a shield against lust.", "Discipline controls every unhealthy lust.", "Success kills the lust for shortcuts.", "Education purifies the mind from lust."] },
+        { word: "Woman", examples: ["A woman plays a vital role in society.", "Education empowers every woman.", "Respect for a woman is a sign of character.", "A woman leads with grace and strength.", "Development requires the participation of women."] },
+        { word: "Medicine", examples: ["Laughter is the best medicine.", "Exercise is a medicine for health.", "Proper medicine cures the illness.", "Discipline is a medicine for laziness.", "Time is a medicine for old wounds."] },
+        { word: "Incense", examples: ["Good character spreads like incense.", "Incense creates a peaceful atmosphere.", "Success has a fragrance like incense.", "Maintain a pure mind like incense.", "Discipline makes life sweet as incense."] },
+        { word: "Fix", examples: ["Fix the problem with a logical approach.", "A mechanic can fix any machine.", "Fix your goals before starting work.", "Training helps to fix technical errors.", "Sincerity helps to fix broken trust."] },
+        { word: "Rejection", examples: ["Rejection is a stepping stone to success.", "Handle rejection with a positive mind.", "Learn from every professional rejection.", "Rejection improves the will to win.", "Face rejection with even more effort."] },
+        { word: "Brave", examples: ["Brave men lead from the front.", "A brave decision solves the crisis.", "Face every difficulty being brave.", "Training makes a soldier brave.", "Brave hearts deserve victory."] },
+        { word: "Polite", examples: ["Polite behavior earns mutual respect.", "A leader is polite yet firm.", "Politeness builds strong team relationships.", "Stay polite even during a disagreement.", "Professionalism includes being polite."] },
+        { word: "Certain", examples: ["Hard work makes success certain.", "Be certain about your goals.", "Planning makes victory certain.", "Discipline leads to certain progress.", "Certainty comes from thorough preparation."] },
+        { word: "Fault", examples: ["Admit your fault to improve.", "Analyzing a fault prevents its repetition.", "A leader takes responsibility for a fault.", "Correct every technical fault immediately.", "Minimize faults through constant practice."] },
+        { word: "Response", examples: ["A quick response saves time.", "Give a logical response to questions.", "A calm response handles the crisis.", "Training improves the tactical response.", "Every action deserves a responsible response."] },
+        { word: "Exam", examples: ["Preparation kills the fear of an exam.", "An exam tests your mental endurance.", "View every challenge as an exam.", "Success in an exam requires hard work.", "Discipline is the key to passing an exam."] },
+        { word: "Leader", examples: ["A great leader inspires the team.", "A leader leads by personal example.", "Responsibility defines a true leader.", "A leader listens to his subordinates.", "Courage is a vital trait for a leader."] },
+        { word: "Overconfidence", examples: ["Awareness prevents acts of overconfidence.", "Overconfidence leads to avoidable mistakes.", "Stay humble to avoid overconfidence.", "Confidence wins, but overconfidence loses.", "Discipline checks the growth of overconfidence."] },
+        { word: "Vulgar", examples: ["Professionalism rejects all vulgar behavior.", "Avoid vulgar language in communication.", "Vulgarity reflects a weak character.", "Education removes vulgar habits.", "Promote culture instead of vulgarity."] },
+        { word: "Recognize", examples: ["Recognize the hard work of others.", "Quickly recognize the core of a problem.", "Training helps to recognize enemy tactics.", "Recognize your own potential for growth.", "A leader recognizes team achievements."] },
+        { word: "Army", examples: ["The army ensures national security.", "Discipline is the backbone of the army.", "Joining the army is a noble choice.", "The army builds strong character.", "Serving in the army requires bravery."] },
+        { word: "Mechanic", examples: ["A skilled mechanic maintains the equipment.", "Knowledge makes a person a good mechanic.", "Every machine needs a reliable mechanic.", "A mechanic works with great precision.", "Efficiency depends on a good mechanic."] },
+        { word: "Damage", examples: ["Precaution prevents unnecessary damage.", "Repair the damage with quick action.", "Discipline protects resources from damage.", "Carelessness causes heavy damage.", "Analyze the damage to find solutions."] },
+        { word: "Clumsy", examples: ["Practice removes clumsy movements.", "Training transforms a clumsy start.", "Discipline eliminates a clumsy approach.", "Avoid being clumsy in technical tasks.", "Focus prevents one from being clumsy."] },
+        { word: "Finale", examples: ["A grand finale rewards hard work.", "Every mission deserves a successful finale.", "Plan well for a triumphant finale.", "The finale reflects the effort put in.", "Work hard until the final finale."] },
+        { word: "Disobey", examples: ["Disciplined people never disobey orders.", "Laws exist so no one can disobey.", "To disobey rules is to invite failure.", "A loyal soldier does not disobey.", "Education teaches why not to disobey."] },
+        { word: "Active", examples: ["An active mind finds many solutions.", "Stay active to maintain physical health.", "Participation keeps the team active.", "Success follows an active lifestyle.", "Active service requires high energy."] },
+        { word: "Absent", examples: ["Responsibility means never being absent.", "Success is absent where laziness exists.", "Never be absent during critical tasks.", "Presence of mind is never absent in leaders.", "Duty is a field where none are absent."] },
+        { word: "Complaint", examples: ["Action is better than making a complaint.", "A leader listens to every complaint.", "Efficiency minimizes the grounds for complaint.", "Resolve the issue to end the complaint.", "Handle a complaint with a calm mind."] },
+        { word: "Obedience", examples: ["Obedience is the foundation of discipline.", "True obedience comes from respect.", "Military training starts with obedience.", "Obedience ensures smooth operations.", "Success rewards sincere obedience."] },
+        { word: "Election", examples: ["Election promotes national democracy.", "Participation in an election is a duty.", "A fair election ensures good leadership.", "Awareness is vital for a right election.", "The youth play a role in every election."] },
+        { word: "Adequate", examples: ["Adequate preparation leads to success.", "Ensure adequate resources for the mission.", "Adequate sleep is essential for health.", "A leader provides adequate guidance.", "Tactical success requires adequate planning."] },
+        { word: "Perfect", examples: ["Practice makes a person perfect.", "Aim for a perfect execution.", "No plan is perfect but adaptable.", "Discipline leads to a perfect routine.", "Perfect your skills through hard work."] },
+        { word: "Risk", examples: ["Calculated risk leads to innovation.", "Take risks to achieve greatness.", "Training minimizes the impact of risk.", "Brave hearts accept the risk.", "Analyze risk before taking action."] },
+        { word: "Come", examples: ["Success comes to the hardworking.", "Come forward to lead the team.", "Great ideas come from observation.", "Opportunity comes to the prepared mind.", "Come to a logical conclusion."] },
+        { word: "Inspiration", examples: ["Great leaders are an inspiration.", "Hard work is an inspiration.", "Nature is a source of inspiration.", "Seek inspiration from history.", "Courageous acts provide inspiration."] },
+        { word: "Struggle", examples: ["Struggle strengthens the human character.", "Every struggle leads to growth.", "National freedom follows a long struggle.", "Success is worth the struggle.", "Struggle against laziness to succeed."] },
+        { word: "Sharp", examples: ["A sharp mind solves problems.", "Exercise keeps the body sharp.", "Maintain sharp focus during duty.", "Sharp reflexes are vital in sports.", "Training makes the skills sharp."] },
+        { word: "Rifle", examples: ["A soldier keeps his rifle clean.", "Training ensures mastery of the rifle.", "The rifle is a tool for defense.", "Discipline is visible in rifle drill.", "Always handle a rifle with safety."] },
+        { word: "Plan", examples: ["A good plan ensures victory.", "Execution follows a solid plan.", "Plan well to save time.", "Every mission requires a plan.", "Adapt the plan to the situation."] },
+        { word: "Leap", examples: ["Take a leap of faith toward dreams.", "Innovation requires a bold leap.", "Leap over small hurdles with ease.", "Success often follows a courageous leap.", "A leap in technology improves life."] },
+        { word: "Kiss", examples: ["A kiss of kindness heals wounds.", "Nature kisses the earth with rain.", "Success kisses the persistent worker.", "A respectful kiss on the forehead shows care.", "Morning breeze kisses the face gently."] },
+        { word: "Heart", examples: ["A kind heart wins everyone.", "Lead with heart and discipline.", "Courage comes from a brave heart.", "A soldier's heart beats for the nation.", "Pure heart reflects strong character."] },
+        { word: "Failure", examples: ["Failure is the stepping stone to success.", "Learn from failure to grow stronger.", "Failure teaches valuable life lessons.", "Great minds rise after failure.", "Never fear failure, embrace it."] },
+        { word: "Blame", examples: ["Instead of blame, find solutions.", "A leader never shifts blame.", "Accept responsibility without blame.", "Blame creates a negative environment.", "Avoid blame culture in teams."] },
+        { word: "Crime", examples: ["Education reduces crime in society.", "Strict laws deter crime.", "Crime destroys communities.", "Integrity prevents white-collar crime.", "Justice must prevail over crime."] },
+        { word: "Enjoy", examples: ["Enjoy the journey of hard work.", "Enjoy learning new skills daily.", "Celebrate small wins and enjoy.", "Enjoy nature to refresh the mind.", "Enjoy teamwork and collaboration."] },
+        { word: "Clash", examples: ["Ideas may clash but lead to innovation.", "Avoid unnecessary clash of egos.", "Clash of opinions improves decisions.", "Diplomacy resolves a clash.", "Cultural clash reduces through respect."] },
+        { word: "Active", examples: ["Stay active for mental sharpness.", "Active participation yields results.", "An active citizen serves the nation.", "Active lifestyle prevents diseases.", "Active listening improves leadership."] },
+        { word: "Deficient", examples: ["A deficient plan leads to failure.", "Iron deficient diet causes fatigue.", "Leadership deficient in empathy fails.", "Never be deficient in preparation.", "Correct deficient areas with training."] },
+        { word: "Idle", examples: ["An idle mind is a devil's workshop.", "Idle time reduces productivity.", "Stay busy, never idle.", "Idle resources waste potential.", "Avoid idle gossip in workplace."] },
+        { word: "Blind", examples: ["Blind faith without logic is dangerous.", "Don't be blind to your own faults.", "Blind following leads to mistakes.", "Education removes blind prejudice.", "A leader is never blind to reality."] },
+        { word: "Determined", examples: ["A determined mind reaches goals.", "Stay determined during the trial.", "Determination overcomes all hurdles.", "A leader is highly determined.", "Success rewards a determined heart."] },
+        { word: "Dangerous", examples: ["Training handles a dangerous task.", "Precaution avoids dangerous outcomes.", "A brave man faces dangerous situations.", "Intelligence prevents dangerous acts.", "Rules keep us from dangerous paths."] },
+        { word: "Guilty", examples: ["A clear conscience never feels guilty.", "Honesty prevents a guilty mind.", "Admitting truth removes being guilty.", "Laws punish the guilty person.", "Discipline avoids acts that are guilty."] },
+        { word: "Anxiety", examples: ["Preparation reduces mental anxiety.", "Exercise helps in overcoming anxiety.", "A calm mind kills anxiety.", "Focus prevents future anxiety.", "Logic handles the source of anxiety."] },
+        { word: "Corruption", examples: ["Integrity eliminates all corruption.", "Transparency stops the spread of corruption.", "Education creates a shield against corruption.", "Strong laws punish corruption.", "Character is the best defense against corruption."] },
+        { word: "Blood", examples: ["Blood donation saves many lives.", "Discipline is in a soldier's blood.", "Unity is thicker than blood.", "Hard work requires sweat and blood.", "Courage runs in the blood."] },
+        { word: "Conflict", examples: ["Dialogue resolves every conflict.", "A leader manages team conflict.", "Conflict of interest is avoided.", "Discipline prevents internal conflict.", "Solve a conflict with logic."] },
+        { word: "Snake", examples: ["Awareness prevents a snake bite.", "Use caution in a snake area.", "A snake is part of nature.", "Knowledge removes fear of snake.", "Stay calm near a snake."] },
+        { word: "Boom", examples: ["Innovation brings an economic boom.", "Success causes a boom in spirits.", "Hard work creates a boom.", "Education leads to a knowledge boom.", "National unity ensures a boom."] },
+        { word: "Anomaly", examples: ["Analysis helps in finding an anomaly.", "Correct any technical anomaly quickly.", "An anomaly is a sign for inspection.", "Logic explains every anomaly.", "Fix the anomaly to improve."] }
+    ];
+
+    const totalEntries = watWordsData.length; // 116
+    document.getElementById('totalCount').innerText = totalEntries;
+    let currentIndex = 0;
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function updateProgressDots(activeIdx) {
+        const dotsContainer = document.getElementById('progressDots');
+        dotsContainer.innerHTML = '';
+        const maxDots = Math.min(totalEntries, 9);
+        let start = Math.max(0, activeIdx - Math.floor(maxDots/2));
+        let end = start + maxDots;
+        if (end > totalEntries) {
+            end = totalEntries;
+            start = Math.max(0, end - maxDots);
+        }
+        for (let i = start; i < end; i++) {
+            const dot = document.createElement('span');
+            dot.className = 'dot';
+            if (i === activeIdx) dot.classList.add('active');
+            dotsContainer.appendChild(dot);
+        }
+    }
+
+    function renderSlide(index) {
+        const data = watWordsData[index];
+        if (!data) return;
+        const container = document.getElementById('slideContainer');
+        const wordNumber = index + 1;
+        const examplesHtml = data.examples.map(ex => `
+            <div class="example-item">
+                <i class="fas fa-feather-alt"></i>
+                <span class="example-text">${escapeHtml(ex)}</span>
+            </div>
+        `).join('');
+        const cardHtml = `
+            <div class="card">
+                <div class="word-number">${String(wordNumber).padStart(3, '0')} / ${totalEntries}</div>
+                <div class="word-title">${escapeHtml(data.word)}</div>
+                <div class="examples-list">
+                    ${examplesHtml}
+                </div>
+            </div>
+        `;
+        container.innerHTML = cardHtml;
+        document.getElementById('currentIdxDisplay').innerText = wordNumber;
+        updateProgressDots(index);
+    }
+
+    function nextSlide() { if (currentIndex + 1 < totalEntries) { currentIndex++; renderSlide(currentIndex); } }
+    function prevSlide() { if (currentIndex - 1 >= 0) { currentIndex--; renderSlide(currentIndex); } }
+
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); nextSlide(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+    document.getElementById('nextBtn').addEventListener('click', nextSlide);
+    renderSlide(0);
+</script>
+</body>
+</html>
